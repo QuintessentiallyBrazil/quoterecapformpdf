@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recap de Serviço — Quintessentially</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a1a;
+      --ink-light: #555;
+      --ink-muted: #888;
+      --rule: #d0ccc7;
+      --accent: #b09a7a;
+      --bg-form: #fafaf8;
+      --radius: 2px;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', sans-serif;
+    }
+
+    body {
+      background: #f0ede8;
+      font-family: var(--sans);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 16px 80px;
+    }
+
+    /* ── FORM SHELL ── */
+    .shell {
+      width: 100%;
+      max-width: 680px;
+      background: #fff;
+      border: 1px solid var(--rule);
+      padding: 48px 52px;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .wordmark {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .doc-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .doc-subtitle {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* ── SECTION ── */
+    .section-label {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section { margin-bottom: 32px; }
+
+    /* ── FIELDS ── */
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      background: var(--bg-form);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--ink);
+      resize: vertical;
+      transition: border-color 0.15s;
+      outline: none;
+    }
+    .field input:focus,
+    .field textarea:focus { border-color: var(--accent); }
+    .field textarea { min-height: 72px; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* ── NOTICE BOX (restricted T&C) ── */
+    .notice-box {
+      background: #faf9f7;
+      border: 1px solid var(--rule);
+      border-left: 2px solid var(--accent);
+      padding: 14px 16px;
+      margin-top: 8px;
+    }
+    .notice-box p {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.65;
+      margin-bottom: 6px;
+    }
+    .notice-box p:last-child { margin-bottom: 0; }
+    .notice-box a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── ACTION BAR ── */
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+    }
+    .btn {
+      flex: 1;
+      padding: 12px 20px;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+    .btn-secondary:hover { border-color: var(--ink); }
+
+    /* ── PREVIEW OVERLAY ── */
+    #preview-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(20,18,15,0.72);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #preview-overlay.visible { display: flex; }
+    .preview-modal {
+      background: #fff;
+      padding: 24px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .preview-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .preview-modal-header span {
+      font-family: var(--sans);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .preview-modal-header button {
+      background: none; border: none; cursor: pointer;
+      font-size: 20px; color: var(--ink-light); line-height: 1;
+    }
+    .preview-actions {
+      display: flex; gap: 10px; margin-top: 18px;
+    }
+
+    /* ── THE RECAP CARD (what gets rendered to JPEG) ── */
+    #recap-card {
+      width: 720px;
+      background: #ffffff;
+      padding: 60px 64px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #1a1a1a;
+      /* hidden until preview */
+      position: absolute;
+      left: -9999px;
+      top: 0;
+    }
+
+    /* Card elements */
+    .card-wordmark {
+      font-family: 'Jost', sans-serif;
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: #888;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      text-align: center;
+      color: #1a1a1a;
+    }
+    .card-subtitle {
+      font-family: 'Jost', sans-serif;
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #888;
+      text-align: center;
+      margin-top: 5px;
+    }
+    .card-rule {
+      width: 100%;
+      height: 1px;
+      background: #d0ccc7;
+      margin: 24px 0;
+    }
+    .card-rule-accent {
+      width: 40px;
+      height: 1px;
+      background: #b09a7a;
+      margin: 0 auto 24px;
+    }
+    .card-section-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #b09a7a;
+      margin-bottom: 10px;
+    }
+    .card-block {
+      margin-bottom: 28px;
+    }
+    .card-field {
+      margin-bottom: 12px;
+    }
+    .card-field-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 3px;
+    }
+    .card-field-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: #1a1a1a;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .card-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .card-notice {
+      background: #faf9f7;
+      border-left: 2px solid #b09a7a;
+      padding: 12px 14px;
+      margin-top: 4px;
+    }
+    .card-notice-title {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #b09a7a;
+      margin-bottom: 6px;
+    }
+    .card-notice-text {
+      font-family: 'Jost', sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      color: #555;
+      line-height: 1.65;
+    }
+    .card-tc-link-box {
+      margin-top: 14px;
+      background: #1a1a1a;
+      border-radius: 3px;
+      padding: 14px 18px;
+      text-align: center;
+    }
+    .card-tc-link-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #b09a7a;
+      margin-bottom: 5px;
+    }
+    .card-tc-link-url {
+      font-family: 'Jost', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+    .card-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid #d0ccc7;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .card-footer-brand {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #888;
+    }
+    .card-footer-note {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 300;
+      color: #aaa;
+      letter-spacing: 0.05em;
+      text-align: right;
+      max-width: 280px;
+      line-height: 1.5;
+    }
+    .card-pricing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid #ebe9e4;
+    }
+    .card-pricing-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: #555;
+    }
+    .card-pricing-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════ FORM -->
+  <div class="shell">
+    <div class="header">
+      <div class="wordmark">Quintessentially Brasil</div>
+      <div class="doc-title">Recap de Serviço</div>
+      <div class="doc-subtitle">Gerador de confirmação</div>
+    </div>
+
+    <!-- Cliente -->
+    <div class="section">
+      <div class="section-label">Identificação</div>
+      <div class="row-2">
+        <div class="field">
+          <label>Nome do cliente</label>
+          <input type="text" id="f-cliente" placeholder="Nome completo" />
+        </div>
+        <div class="field">
+          <label>Número da Solicitação</label>
+          <input type="text" id="f-lm" placeholder="Ex: 2026-0001" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Destino / Local</label>
+        <input type="text" id="f-destino" placeholder="Ex: Paris, França" />
+      </div>
+    </div>
+
+    <!-- Pedido -->
+    <div class="section">
+      <div class="section-label">Resumo do Pedido</div>
+      <div class="field">
+        <label>Descrição do serviço</label>
+        <textarea id="f-descricao" rows="4" placeholder="Descreva o serviço contratado, detalhes relevantes, itinerário resumido etc."></textarea>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Valor total</label>
+          <input type="text" id="f-valor" placeholder="Ex: R$ 12.500,00" />
+        </div>
+        <div class="field">
+          <label>Forma de pagamento</label>
+          <input type="text" id="f-pagamento" placeholder="Ex: Cartão Visa Infinite" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Política do fornecedor -->
+    <div class="section">
+      <div class="section-label">Condições do Fornecedor</div>
+      <div class="field">
+        <label>Política de cancelamento</label>
+        <textarea id="f-cancelamento" rows="3" placeholder="Informe a política de cancelamento e reembolso do fornecedor para este serviço."></textarea>
+      </div>
+      <div class="field">
+        <label>Termos e condições do fornecedor</label>
+        <textarea id="f-tc-fornecedor" rows="3" placeholder="Outros termos e condições específicos deste fornecedor (opcional)."></textarea>
+      </div>
+      <div class="field">
+        <label>Observações adicionais</label>
+        <textarea id="f-obs" rows="2" placeholder="Observações livres para o cliente (opcional)."></textarea>
+      </div>
+    </div>
+
+    <!-- T&C Quintessentially (restrito) -->
+    <div class="section">
+      <div class="section-label">Termos Quintessentially Brasil</div>
+      <div class="notice-box">
+        <p>Preços e disponibilidades estão sujeitos a alteração e somente são garantidos após a finalização da emissão e confirmação de compra por escrito pela Quintessentially.</p>
+        <p>Este serviço é disponibilizado exclusivamente a portadores do cartão Visa Infinite Privilege. A reserva somente é confirmada após comunicação escrita da Quintessentially Brasil. O passageiro é responsável por passaporte, vistos, vacinas e documentação de embarque. Todos os serviços seguem as políticas de cancelamento e reembolso de cada fornecedor.</p>
+        <p><a href="https://quintessentiallybrazil.github.io/termosecondicoes/" target="_blank">Ler Termos e Condições completos →</a></p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-secondary" onclick="resetForm()">Limpar</button>
+      <button class="btn btn-primary" onclick="openPreview()">Gerar Recap ↓</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ PREVIEW OVERLAY -->
+  <div id="preview-overlay">
+    <div class="preview-modal">
+      <div class="preview-modal-header">
+        <span>Prévia do Recap</span>
+        <button onclick="closePreview()">×</button>
+      </div>
+      <div id="preview-content"></div>
+      <div class="preview-actions">
+        <button class="btn btn-secondary" onclick="closePreview()" style="flex:0 0 auto;padding:12px 24px;">← Editar</button>
+        <button class="btn btn-secondary" onclick="downloadPDF()" id="pdf-btn">Baixar PDF</button>
+        <button class="btn btn-primary" onclick="downloadJPEG()" id="dl-btn">Baixar JPEG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ HIDDEN RENDER TARGET -->
+  <div id="recap-card"><!-- populated by JS --></div>
+
+  <script>
+    const PRINT_CARD_STYLES = `
+    .card-wordmark {
+      font-family: 'Jost', sans-serif;
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: #888;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      text-align: center;
+      color: #1a1a1a;
+    }
+    .card-subtitle {
+      font-family: 'Jost', sans-serif;
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #888;
+      text-align: center;
+      margin-top: 5px;
+    }
+    .card-rule {
+      width: 100%;
+      height: 1px;
+      background: #d0ccc7;
+      margin: 24px 0;
+    }
+    .card-rule-accent {
+      width: 40px;
+      height: 1px;
+      background: #b09a7a;
+      margin: 0 auto 24px;
+    }
+    .card-section-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #b09a7a;
+      margin-bottom: 10px;
+    }
+    .card-block {
+      margin-bottom: 28px;
+    }
+    .card-field {
+      margin-bottom: 12px;
+    }
+    .card-field-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 3px;
+    }
+    .card-field-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: #1a1a1a;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .card-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .card-notice {
+      background: #faf9f7;
+      border-left: 2px solid #b09a7a;
+      padding: 12px 14px;
+      margin-top: 4px;
+    }
+    .card-notice-title {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #b09a7a;
+      margin-bottom: 6px;
+    }
+    .card-notice-text {
+      font-family: 'Jost', sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      color: #555;
+      line-height: 1.65;
+    }
+    .card-tc-link-box {
+      margin-top: 14px;
+      background: #1a1a1a;
+      border-radius: 3px;
+      padding: 14px 18px;
+      text-align: center;
+    }
+    .card-tc-link-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #b09a7a;
+      margin-bottom: 5px;
+    }
+    .card-tc-link-url {
+      font-family: 'Jost', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+    .card-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid #d0ccc7;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .card-footer-brand {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #888;
+    }
+    .card-footer-note {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px;
+      font-weight: 300;
+      color: #aaa;
+      letter-spacing: 0.05em;
+      text-align: right;
+      max-width: 280px;
+      line-height: 1.5;
+    }
+    .card-pricing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid #ebe9e4;
+    }
+    .card-pricing-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: #555;
+    }
+    .card-pricing-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+    `;
+
+    function val(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    }
+
+    function buildCard() {
+      const cliente    = val('f-cliente')     || '—';
+      const lm         = val('f-lm')          || '—';
+      const destino    = val('f-destino')      || '—';
+      const descricao  = val('f-descricao')    || '—';
+      const valor      = val('f-valor')        || '—';
+      const pagamento  = val('f-pagamento')    || '—';
+      const cancelamento = val('f-cancelamento') || '—';
+      const tcFornec   = val('f-tc-fornecedor');
+      const obs        = val('f-obs');
+
+      // Build date string
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' });
+
+      let extra = '';
+      if (tcFornec) {
+        extra += `
+          <div class="card-field">
+            <div class="card-field-label">Termos e condições do fornecedor</div>
+            <div class="card-field-value">${esc(tcFornec)}</div>
+          </div>`;
+      }
+      if (obs) {
+        extra += `
+          <div class="card-field">
+            <div class="card-field-label">Observações</div>
+            <div class="card-field-value">${esc(obs)}</div>
+          </div>`;
+      }
+
+      return `
+        <div class="card-wordmark">Quintessentially Brasil</div>
+        <div class="card-rule"></div>
+
+        <!-- Identificação -->
+        <div class="card-block">
+          <div class="card-section-label">Identificação</div>
+          <div class="card-row-2">
+            <div class="card-field">
+              <div class="card-field-label">Cliente</div>
+              <div class="card-field-value">${esc(cliente)}</div>
+            </div>
+            <div class="card-field">
+              <div class="card-field-label">Número da Solicitação</div>
+              <div class="card-field-value">${esc(lm)}</div>
+            </div>
+          </div>
+          <div class="card-row-2" style="margin-top:10px">
+            <div class="card-field">
+              <div class="card-field-label">Destino / Local</div>
+              <div class="card-field-value">${esc(destino)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-rule"></div>
+
+        <!-- Pedido -->
+        <div class="card-block">
+          <div class="card-section-label">Resumo do Pedido</div>
+          <div class="card-field">
+            <div class="card-field-label">Serviço</div>
+            <div class="card-field-value">${esc(descricao)}</div>
+          </div>
+          <div class="card-pricing-row">
+            <span class="card-pricing-label">Valor total</span>
+            <span class="card-pricing-value">${esc(valor)}</span>
+          </div>
+          <div class="card-row-2" style="margin-top:10px">
+            <div class="card-field">
+              <div class="card-field-label">Forma de pagamento</div>
+              <div class="card-field-value">${esc(pagamento)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-rule"></div>
+
+        <!-- Condições -->
+        <div class="card-block">
+          <div class="card-section-label">Condições do Fornecedor</div>
+          <div class="card-field">
+            <div class="card-field-label">Política de cancelamento</div>
+            <div class="card-field-value">${esc(cancelamento)}</div>
+          </div>
+          ${extra}
+        </div>
+
+        <div class="card-rule"></div>
+
+        <!-- T&C Quintessentially -->
+        <div class="card-block">
+          <div class="card-section-label">Termos Quintessentially Brasil</div>
+          <div class="card-notice">
+            <div class="card-notice-title">Atenção</div>
+            <div class="card-notice-text">
+              Preços e disponibilidades estão sujeitos a alteração e somente são garantidos após a finalização da emissão e confirmação de compra por escrito pela Quintessentially. Este serviço é disponibilizado exclusivamente a portadores do cartão Visa Infinite Privilege. A reserva somente é confirmada após comunicação escrita da Quintessentially Brasil. O passageiro é responsável por passaporte, vistos, vacinas e documentação de embarque. Todos os serviços seguem as políticas de cancelamento e reembolso de cada fornecedor.
+            </div>
+          </div>
+          <div class="card-tc-link-box">
+            <div class="card-tc-link-label">Termos e Condições completos do serviço</div>
+            <div class="card-tc-link-url">quintessentiallybrazil.github.io/termosecondicoes</div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer">
+          <div>
+            <div class="card-footer-brand">Quintessentially Brasil · Lifestyle Managers</div>
+            <div style="font-family:'Jost',sans-serif;font-size:8px;color:#aaa;margin-top:3px;letter-spacing:0.05em">Gerado em ${dateStr}</div>
+          </div>
+          <div class="card-footer-note">
+            Ao prosseguir com o pagamento, o cliente confirma ciência e concordância com todos os termos descritos neste documento.
+          </div>
+        </div>
+      `;
+    }
+
+    function esc(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+    }
+
+    function openPreview() {
+      const html = buildCard();
+      // Populate hidden render target
+      document.getElementById('recap-card').innerHTML = html;
+      // Populate visible preview (scaled)
+      document.getElementById('preview-content').innerHTML =
+        `<div style="transform-origin:top left;transform:scale(0.7);width:${720}px;background:#fff;padding:60px 64px;font-family:'Cormorant Garamond',Georgia,serif;color:#1a1a1a;">${html}</div>`;
+      document.getElementById('preview-overlay').classList.add('visible');
+    }
+
+    function closePreview() {
+      document.getElementById('preview-overlay').classList.remove('visible');
+    }
+
+    async function downloadJPEG() {
+      const btn = document.getElementById('dl-btn');
+      btn.textContent = 'Gerando…';
+      btn.disabled = true;
+
+      const card = document.getElementById('recap-card');
+      card.style.left = '0';
+      card.style.top = '0';
+      card.style.position = 'fixed';
+      card.style.zIndex = '-1';
+
+      try {
+        const canvas = await html2canvas(card, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          logging: false,
+          width: 720,
+          windowWidth: 720,
+        });
+
+        // Convert to JPEG
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.96);
+        const link = document.createElement('a');
+        const cliente = val('f-cliente').replace(/\s+/g,'_') || 'cliente';
+        link.download = `recap_quintessentially_${cliente}.jpg`;
+        link.href = dataUrl;
+        link.click();
+      } catch(e) {
+        alert('Erro ao gerar a imagem. Tente novamente.');
+        console.error(e);
+      } finally {
+        card.style.left = '-9999px';
+        card.style.position = 'absolute';
+        card.style.zIndex = '';
+        btn.textContent = 'Baixar JPEG';
+        btn.disabled = false;
+      }
+    }
+
+    function downloadPDF() {
+      const btn = document.getElementById('pdf-btn');
+      const cardHTML = document.getElementById('recap-card').innerHTML;
+      const cliente = val('f-cliente') || 'Cliente';
+
+      // Open a dedicated print window with the same card markup,
+      // but with the T&C text turned into a REAL clickable hyperlink.
+      const printWindow = window.open('', '_blank');
+      if (!printWindow) {
+        alert('Seu navegador bloqueou a janela de impressão. Permita pop-ups para este site e tente novamente.');
+        return;
+      }
+
+      const linkified = cardHTML.replace(
+        /quintessentiallybrazil\.github\.io\/termosecondicoes/g,
+        '<a href="https://quintessentiallybrazil.github.io/termosecondicoes/" style="color:#b09a7a;text-decoration:underline;">quintessentiallybrazil.github.io/termosecondicoes</a>'
+      );
+
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Recap — ${cliente}</title>
+          <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+          <style>
+            @page { size: A4; margin: 0; }
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            body { background:#fff; }
+            #recap-card {
+              width: 720px;
+              max-width: 100%;
+              margin: 0 auto;
+              background: #ffffff;
+              padding: 60px 64px;
+              font-family: 'Cormorant Garamond', Georgia, serif;
+              color: #1a1a1a;
+            }
+            ${PRINT_CARD_STYLES}
+          </style>
+        </head>
+        <body>
+          <div id="recap-card">${linkified}</div>
+          <script>
+            window.onload = function() {
+              window.print();
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWindow.document.close();
+    }
+
+    function resetForm() {
+      ['f-cliente','f-lm','f-destino','f-descricao',
+       'f-valor','f-pagamento','f-cancelamento','f-tc-fornecedor','f-obs']
+        .forEach(id => { document.getElementById(id).value = ''; });
+    }
+
+    // Close overlay on bg click
+    document.getElementById('preview-overlay').addEventListener('click', function(e) {
+      if (e.target === this) closePreview();
+    });
+  </script>
+</body>
+</html>
